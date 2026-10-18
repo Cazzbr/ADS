@@ -1,0 +1,7 @@
+A partir do comando "md5sum 0.jpg" podemos obter o valor de hash da imagem e comparar com o valor passado da imagem original.
+
+Hash md5 da imagem original:
+315f46917c43e0702f7125d29428533a  0.jpg
+
+Hash md5 da imagem alterada:
+b945d77ed7349b548a24264018ec59d5  0.jpg

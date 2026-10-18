@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block conteudo %}
+    <h1>{{ product.nome }}</h1>
+    <p>Dados do produto:</p>
+    <lu>
+        {% for key, value in product.__dict__.items() %}
+            <li>  {{ key }} : {{ value }}</li>
+        {% endfor %}
+    </lu>
+
+    <p> <a href="/">Home</a> </p>
+{% endblock %}

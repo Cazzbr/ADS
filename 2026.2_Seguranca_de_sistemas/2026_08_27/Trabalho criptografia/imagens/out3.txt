@@ -1,0 +1,7 @@
+Outra forma de descobrir se a imagem contem uma mensagem oculta 'e usar o
+programa outguess e verificar o tamanho do arquivo texto obtido atraves do
+comando "ls -la". Se o arquivo texto tiver 0 bytes, trata-se de uma imagem
+sem mensagem oculta.
+
+outguess -r 3.jpg oculta3.txt
+ls -la

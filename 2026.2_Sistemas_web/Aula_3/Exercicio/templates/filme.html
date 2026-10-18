@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% macro render_filme(key, value) %}
+    <li>  <bold>{{ key | capitalize }}</bold>: {{ value }}</li>
+{% endmacro %}
+
+{% block conteudo %}
+    <h1>{{ 'Lançamento' if filmes.lancamento }}</h1>
+    <p>Dados do Filme:</p>
+    <ul class="no-dots">
+        {% for key, value in filmes.__dict__.items() %}
+            {% if not key == 'id' and not key == 'lancamento' %}
+            {{ render_filme(key, value) }}
+            {% endif %}
+        {% endfor %}
+    </ul>
+
+    <p> <a href="/">Home</a> </p>
+{% endblock %}

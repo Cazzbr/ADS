@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block conteudo %}
+    <h1>Programação de filmes</h1>
+    {% for i in filmes %}
+        <ul class="{{ 'no-dots-d' if i.lancamento else 'no-dots' }}">
+            <li><a href="{{ url_for('filme_page', item_id=i.id) }}">{{ i.titulo }}</a></li>
+        </ul>
+    {% endfor %}
+{% endblock %}

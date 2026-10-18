@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block conteudo %}
+    <h1>Loja Virtual</h1>
+    <p>Bem-vindo à loja Virtual! </p>
+    {% for i in itens %}
+        <lu>
+            <li><a href="/product/{{ i.id }}">{{ i.nome }}</a></li>
+        </lu>
+    {% endfor %}
+{% endblock %}
