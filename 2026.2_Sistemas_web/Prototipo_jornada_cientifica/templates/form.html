@@ -1,0 +1,22 @@
+{% extends 'base.html' %} {% block content %}
+    <h1 class="page-title">Formulário de Inscrição</h1>
+    <form class="form" method="POST">
+        <label for="titulo">Título do Trabalho:</label>
+        <input type="text" id="titulo" name="titulo" required>
+        <label for="autor">Nome do Autor:</label>
+        <input type="text" id="autor" name="autor" required>
+        <label for="campus">Campus/Instituição:</label>
+        <input type="text" id="campus" name="campus" required>
+        <label for="modalidade">Modalidade:</label>
+        <select name="modalidade" id="modalidade" required>
+          <option value="" disabled selected>Selecione a modalidade</option>
+          <option value="ensino">Ensino</option>
+          <option value="pesquisa">Pesquisa</option>
+          <option value="extensao">Extensão</option>
+        </select>
+        <label for="resumo">Resumo:</label>
+        <textarea id="resumo" name="resumo" required></textarea>
+
+        <button type="submit">Enviar</button>
+    </form>
+{% endblock %}

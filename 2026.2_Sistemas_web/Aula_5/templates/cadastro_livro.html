@@ -1,0 +1,12 @@
+{% extends 'base.html' %} {% block content %}
+    <h1>Formulário de Contato</h1>
+    <form method="POST">
+        <label for="titulo"><div class="label">Título:</div></label>
+        <input type="text" id="titulo" name="titulo" required><br><br>
+        <label for="autor">Autor:</label>
+        <input type="text" id="autor" name="autor" required><br><br>
+        <label for="ano">Ano de publicação:</label>
+        <input id="ano" name="ano" required><br><br>
+        <button type="submit">Enviar</button>
+    </form>
+{% endblock %}

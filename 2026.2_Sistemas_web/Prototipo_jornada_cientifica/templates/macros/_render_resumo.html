@@ -1,0 +1,19 @@
+{% macro render_resumo(resumo) %}
+    {% set nomes = {'ensino': 'Ensino', 'pesquisa': 'Pesquisa', 'extensao': 'Extensão'} %}
+    <article class="resumo-card">
+        <p class="resumo-campo">
+            <span class="resumo-label">Título</span>
+            <span class="resumo-titulo">{{ resumo.titulo }}</span>
+        </p>
+        <p class="resumo-campo">
+            <span class="resumo-label">Autor</span>
+            {{ resumo.autor }}
+        </p>
+        <p class="resumo-campo">
+            <span class="resumo-label">Modalidade</span>
+            <span class="resumo-badge resumo-badge-{{ resumo.modalidade.value }}">
+                {{ nomes[resumo.modalidade.value] }}
+            </span>
+        </p>
+    </article>
+{% endmacro %}

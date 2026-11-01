@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+    <h2>Cadastrar Novo Usuário</h2>
+    <form action="{{ url_for('criar_usuario') }}" method="POST">
+        <label for="name">name:</label>
+        <input type="text" name="name" placeholder="Name" required>
+        <label for="email">E-mail:</label>
+        <input type="email" name="email" placeholder="E-mail" required>
+        <button type="submit">Cadastrar</button>
+    </form>
+
+    <hr>
+
+    <h2>Lista de Usuários</h2>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>name</th>
+            <th>E-mail</th>
+            <th>Ações</th>
+        </tr>
+        {% for u in usuarios %}
+        <tr>
+            <td>{{ u.id }}</td>
+            <td>{{ u.name }}</td>
+            <td>{{ u.email }}</td>
+            <td>
+                <a href="/usuarios/{{ u.id }}/editar">Editar</a> |
+                <a href="{{ url_for('deletar_usuario', id=u.id) }}" onclick="return confirm('Tem certeza?')">Deletar</a>
+            </td>
+        </tr>
+        {% else %}
+    <tr>
+        <td colspan="4" style="text-align: center; color: #777; padding: 20px;">
+            Nenhum usuário cadastrado no momento.
+        </td>
+    </tr>
+        {% endfor %}
+    </table>
+{% endblock %}

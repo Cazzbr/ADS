@@ -1,0 +1,16 @@
+{% extends 'base.html' %} {% block title %}Perfil do Usuário{% endblock %} {% block content %}
+    <h1>Usuário: {{ usuario.nome }}</h1>
+    <p>E-mail: {{ usuario.email }}</p>
+    <p>Biografía: {{ usuario.perfil.biografia }}</p>
+    <h3>Posts escritos por este usuário (Total: {{ usuario.posts|length }}):</h3>
+    <ul>
+        {% for post in usuario.posts %}
+            <li>
+                <strong>{{ post.titulo }}</strong> <br>
+                <p>{{ post.corpo }}</p>
+            </li>
+        {% else %}
+            <li>Este usuário ainda não publicou nenhum post.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

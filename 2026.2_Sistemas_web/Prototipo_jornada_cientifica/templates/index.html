@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+    {% from "macros/_render_resumo.html" import render_resumo %}
+
+    {% if resumos|length == 0 %}
+        <div class="empty-state">
+            <h2 class="empty-state-title">Nenhum trabalho submetido ainda</h2>
+            <p class="empty-state-text">Seja o primeiro!</p>
+            <a class="btn-green" href="{{ url_for('form') }}">Submeter trabalho</a>
+        </div>
+    {% else %}
+
+        <h1 class="page-title page-title-wide">Trabalhos submetidos</h1>
+           <div class="resumo-grid">
+               {% for resumo in resumos %}
+                   {{ render_resumo(resumo) }}
+               {% endfor %}
+           </div>
+
+    {% endif %}
+
+{% endblock %}
