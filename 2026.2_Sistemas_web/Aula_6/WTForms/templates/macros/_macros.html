@@ -1,0 +1,12 @@
+{% macro render_campo(campo) %}
+    <div>
+        {{ campo.label }}<br>
+        {{ campo(**kwargs) }}
+        {% if campo.errors %}
+            {% for erro in campo.errors %}
+                <span class="text-danger">{{ erro }}</span>
+            {% endfor %}
+        {% endif %}
+    </div>
+    <br>
+{% endmacro %}

@@ -1,0 +1,38 @@
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header border-bottom-0 pb-0">
+                <h5 class="modal-title fw-bold text-dark h6" id="deleteModalLabel">Confirmar Exclusão</h5>
+                <button type="button" class="btn-close small" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body py-3">
+                <p class="text-muted small mb-0">Tem certeza que deseja excluir <strong id="modal-item-nome" class="text-dark"></strong>?</p>
+            </div>
+            <div class="modal-footer border-top-0 pt-0">
+                <button type="button" class="btn btn-light btn-sm rounded-pill px-3 fw-medium text-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <form id="delete-form-modal" method="POST" action="" class="d-inline">
+                    {{ form.csrf_token }}
+                    <button type="submit" class="btn btn-danger btn-sm rounded-pill px-3 fw-semibold">Excluir</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const deleteModal = document.getElementById('deleteModal');
+        if (deleteModal) {
+            deleteModal.addEventListener('show.bs.modal', function (event) {
+                const button = event.relatedTarget;
+                const itemId = button.getAttribute('data-id');
+                const itemNome = button.getAttribute('data-nome');
+                // Buscamos a URL base que foi passada pelo botão
+                const baseUrl = button.getAttribute('data-url');
+                
+                document.getElementById('modal-item-nome').textContent = itemNome;
+                document.getElementById('delete-form-modal').setAttribute('action', baseUrl);
+            });
+        }
+    });
+</script>

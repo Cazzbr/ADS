@@ -1,0 +1,23 @@
+{% macro render_field(field) %}
+<div class="mb-3">
+    {{ field.label(class="form-label fw-semibold text-secondary small text-uppercase") }}
+    
+    {# Detect field type to choose the correct Bootstrap class #}
+    {% set css_class = "form-select" if field.type in ["SelectField", "SelectMultipleField"] else "form-control" %}
+    
+    {% if field.errors %}
+        {{ field(class=css_class ~ " is-invalid", **kwargs) }}
+        <div class="invalid-feedback d-block">
+            {% for error in field.errors %}
+                <div class="fw-medium">{{ error }}</div>
+            {% endfor %}
+        </div>
+    {% else %}
+        {{ field(class=css_class, **kwargs) }}
+    {% endif %}
+    
+    {% if field.description %}
+        <div class="form-text text-muted">{{ field.description }}</div>
+    {% endif %}
+</div>
+{% endmacro %}

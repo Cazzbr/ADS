@@ -1,0 +1,32 @@
+{% extends "base_generic.html" %}
+
+
+{% block content %}
+    <h1>Book Copies in Library</h1>
+
+
+    <ul>
+      {% for bookinst in bookinstance_list %}
+      <li class="{% if bookinst.is_overdue %}text-danger{% endif %}">
+        {{bookinst.book.title}}({{ bookinst.get_status_display }})
+        {% if bookinst.status != 'a' %}: {{ bookinst.due_back }} {% endif %}
+        {% if bookinst.status == 'o' %}
+          - {{ bookinst.borrower }}
+        {% endif %}
+         -
+         {% if perms.catalog.change_bookinstance or perms.catalog.delete_bookinstance %}
+    {% if perms.catalog.change_bookinstance %}
+      <a href="{% url 'bookinstance-update' bookinst.id %}">Update </a>
+    {% endif %}
+    {% if perms.catalog.delete_bookinstance %}
+      <a href="{% url 'bookinstance-delete' bookinst.id %}" class="btn-sm btn-danger">Delete </a>
+    {% endif %}
+  {% endif %}
+      </li>
+      {% empty %}
+      <li>There are no book copies available.</li>
+      {% endfor %}
+    </ul>
+
+
+{% endblock %}

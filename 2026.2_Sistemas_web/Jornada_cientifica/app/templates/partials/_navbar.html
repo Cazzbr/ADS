@@ -1,0 +1,24 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="{{ url_for('index') }}">
+            <svg class="me-2" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"/></svg>
+            <span style="font-weight: 700; color: #1f2937;">Gestão Acadêmica</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link {% if request.blueprint == 'turmas' %}active text-primary fw-semibold{% endif %}" href="{{ url_for('turmas.index') }}">Turmas</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if request.blueprint == 'alunos' %}active text-primary fw-semibold{% endif %}" href="{{ url_for('alunos.index') }}">Alunos</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if request.blueprint == 'professores' %}active text-primary fw-semibold{% endif %}" href="{{ url_for('professores.index') }}">Professores</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>

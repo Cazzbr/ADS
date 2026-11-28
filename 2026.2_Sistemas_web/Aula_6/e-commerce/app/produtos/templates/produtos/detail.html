@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% from 'macros.html' import render_field %}
+{% block title %}{{ product.name }} - Loja{% endblock %}
+{% block content %}
+  <div class="row">
+    <div class="col-md-8">
+      <h2>{{ product.name }}</h2>
+      <p>{{ product.description }}</p>
+      <p><strong>R$ {{ '%.2f' % product.price }}</strong></p>
+      <p>Estoque: {{ product.stock }}</p>
+
+
+      <form method="post" novalidate>
+        {{ form.hidden_tag() }}
+        {{ render_field(form.quantity) }}
+        <button class="btn btn-success">{{ form.submit.label.text }}</button>
+      </form>
+    </div>
+  </div>
+{% endblock %}

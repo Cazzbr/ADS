@@ -1,0 +1,40 @@
+{% macro render_resumo(resumo, user) %}
+    {% set is_dono = user.is_authenticated and resumo.usuario_id == user.id %}
+    {% set cores_status = {'pendente': 'bg-secondary',
+                           'aprovado': 'bg-success',
+                           'ajustes': 'bg-warning text-dark'} %}
+    <article class="resumo-card">
+        <p class="resumo-campo">
+            <span class="resumo-label">Título</span>
+            <span class="resumo-titulo">{{ resumo.titulo }}</span>
+        </p>
+        <p class="resumo-campo">
+            <span class="resumo-label">Autor</span>
+            {{ resumo.autor }}
+        </p>
+        <p class="resumo-campo">
+            <span class="resumo-label">Modalidade</span>
+            <span class="resumo-badge resumo-badge-{{ resumo.modalidade.value }}">
+                {{ resumo.modalidade.label }}
+            </span>
+        </p>
+        {% if is_dono %}
+            <p class="resumo-campo">
+                <span class="resumo-label">Status</span>
+                <span class="badge {{ cores_status[resumo.status.value] }}">
+                    {{ resumo.status.label }}
+                </span>
+            </p>
+            <div class="d-flex gap-2">
+                <a href="{{ url_for('resumos.edit_resumo', id=resumo.id) }}"
+                   class="btn btn-outline-primary btn-sm">Editar</a>
+                <form class="d-inline" method="POST"
+                      action="{{ url_for('resumos.delete_resumo', id=resumo.id) }}"
+                      onsubmit="return confirm('Excluir este resumo?');">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="btn btn-outline-danger btn-sm">Excluir</button>
+                </form>
+            </div>
+        {% endif %}
+    </article>
+{% endmacro %}

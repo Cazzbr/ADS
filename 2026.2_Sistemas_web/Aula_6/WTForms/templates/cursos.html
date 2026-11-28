@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Cursos Disponíveis{% endblock %}
+{% block content %}
+    <h1>Cursos Disponíveis</h1>
+
+    {% for curso in cursos %}
+        <div >
+            <h2>Curso: {{ curso.nome_curso }}</h2>
+            
+            <h4>Alunos Matriculados:</h4>
+            <ul>
+                {% for aluno in curso.usuarios %}
+                    <li>{{ aluno.nome }}</li>
+                {% else %}
+                    <li class="text-muted">Nenhum aluno matriculado nesta turma ainda.</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% else %}
+        <p>Nenhum curso cadastrado no sistema.</p>
+    {% endfor %}
+{% endblock %}

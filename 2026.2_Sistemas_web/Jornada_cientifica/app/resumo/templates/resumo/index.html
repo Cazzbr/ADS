@@ -1,0 +1,19 @@
+{% from "partials/_forms.html" import render_field %}
+{% extends 'base.html' %} {% block content %}
+<h1 class="page-title">{{ titulo_pagina or 'Formulário de Inscrição' }}</h1>
+<form
+      method="POST"
+      action="{{ action or url_for('resumos.index') }}"
+      novalidate
+    >
+      {{ form.csrf_token }}
+      {{ render_field(form.titulo, placeholder="Digite o título") }}
+      {{ render_field(form.autor, placeholder="Nome do Autor") }}
+      {{ render_field(form.campus, placeholder="Campus do autor. Ex.: IFRS Farroupilha") }}
+      {{ render_field(form.modalidade) }}
+      {{ render_field(form.resumo, placeholder="Escreva um resumo para o trabalho") }}
+      <div class="d-grid mt-4">
+        {{ form.submit(class="btn btn-primary shadow-sm py-2") }}
+      </div>
+</form>
+{% endblock %}

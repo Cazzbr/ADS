@@ -1,0 +1,20 @@
+{% from "partials/_forms.html" import render_field %}
+{% extends 'base.html' %} {% block content %}
+    <h1 class="page-title">Cadastro de usuário</h1>
+    <form
+      method="POST"
+      action="{{ url_for('usuarios.index', next=request.args.get('next')) }}"
+      novalidate
+    >
+      {{ form.csrf_token }}
+      {{ render_field(form.nome, placeholder="Digite o nome completo") }}
+      {{ render_field(form.email, placeholder="Digite seu e-mail (usado para login)") }}
+      {{ render_field(form.cpf, placeholder="Digite seu CPF") }}
+      {{ render_field(form.campus, placeholder="Digite o nome da Instituição / Campus") }}
+      {{ render_field(form.senha, placeholder="Digite uma senha") }}
+      {{ render_field(form.senha_c, placeholder="Confirme a senha") }}
+      <div class="d-grid mt-4">
+        {{ form.submit(class="btn btn-primary shadow-sm py-2") }}
+      </div>
+    </form>
+{% endblock %}

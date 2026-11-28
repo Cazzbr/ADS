@@ -1,0 +1,27 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" href="{{ url_for('home') }}">Sistema Web</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menuPrincipal">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link{% if request.endpoint == 'home' %} active{% endif %}" href="{{ url_for('home') }}"{% if request.endpoint == 'home' %} aria-current="page"{% endif %}>Início</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link{% if request.endpoint == 'listar_cursos' %} active{% endif %}" href="{{ url_for('listar_cursos') }}"{% if request.endpoint == 'listar_cursos' %} aria-current="page"{% endif %}>Cursos</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link{% if request.endpoint == 'cadastro_livro' %} active{% endif %}" href="{{ url_for('cadastro_livro') }}"{% if request.endpoint == 'cadastro_livro' %} aria-current="page"{% endif %}>Cadastrar livro</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link{% if request.endpoint == 'contato' %} active{% endif %}" href="{{ url_for('contato') }}"{% if request.endpoint == 'contato' %} aria-current="page"{% endif %}>Contato</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link{% if request.endpoint == 'login' %} active{% endif %}" href="{{ url_for('login') }}"{% if request.endpoint == 'login' %} aria-current="page"{% endif %}>Entrar</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>

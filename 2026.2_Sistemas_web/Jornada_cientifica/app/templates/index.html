@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block content %}
+    {% from "macros/_render_resumo.html" import render_resumo %}
+
+    {% if not meus_resumos and not outros_resumos %}
+        <div class="empty-state">
+            <h2 class="empty-state-title">Nenhum trabalho submetido ainda</h2>
+            <p class="empty-state-text">Seja o primeiro!</p>
+            <a class="btn-green" href="{{ url_for('resumos.index') }}">Submeter trabalho</a>
+        </div>
+    {% else %}
+
+        {% if current_user.is_authenticated %}
+            <section class="mb-5">
+                <h1 class="page-title page-title-wide">{{ current_user.nome.split()[0] }}, seus trabalhos</h1>
+                {% if meus_resumos %}
+                    <div class="resumo-grid">
+                        {% for resumo in meus_resumos %}
+                            {{ render_resumo(resumo, current_user) }}
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="text-muted">
+                        Você ainda não submeteu nenhum trabalho.
+                        <a href="{{ url_for('resumos.index') }}">Submeter agora</a>
+                    </p>
+                {% endif %}
+            </section>
+        {% endif %}
+
+        <section>
+            <h1 class="page-title page-title-wide">
+                {{ 'Trabalhos de outros participantes' if current_user.is_authenticated else 'Trabalhos submetidos' }}
+            </h1>
+            {% if outros_resumos %}
+                <div class="resumo-grid">
+                    {% for resumo in outros_resumos %}
+                        {{ render_resumo(resumo, current_user) }}
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="text-muted">Nenhum trabalho de outros participantes ainda.</p>
+            {% endif %}
+        </section>
+
+    {% endif %}
+{% endblock %}

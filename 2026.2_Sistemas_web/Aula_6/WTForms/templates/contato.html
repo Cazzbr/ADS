@@ -1,0 +1,9 @@
+  {% from 'macros/_macros.html' import render_campo %}
+    <h1>Formulário de Contato</h1>
+    <form method="POST" action="" novalidate>
+        {{ form.csrf_token }}
+        {{ render_campo(form.nome, placeholder="Digite seu nome completo") }}
+        {{ render_campo(form.email, placeholder="exemplo@email.com") }}
+        {{ render_campo(form.mensagem, rows=5, placeholder="Como podemos ajudar?") }}
+
+        {{ form.botao_enviar() }}
