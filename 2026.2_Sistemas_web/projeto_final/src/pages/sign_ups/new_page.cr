@@ -15,7 +15,8 @@ class SignUps::NewPage < AuthLayout
   end
 
   private def sign_up_fields(op)
-    mount Shared::Field, attribute: op.email, label_text: "Email", &.email_input(autofocus: "true")
+    mount Shared::Field, attribute: op.name, label_text: "Nome", &.text_input(autofocus: "true")
+    mount Shared::Field, attribute: op.email, label_text: "Email", &.email_input
     mount Shared::Field, attribute: op.password, label_text: "Password", &.password_input
     mount Shared::Field, attribute: op.password_confirmation, label_text: "Confirm Password", &.password_input
   end
