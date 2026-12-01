@@ -1,7 +1,7 @@
 class Folders::Update < BrowserAction
   put "/folders/:folder_id" do
     folder = FolderQuery.new.owned_by(current_user).find(folder_id)
-    SaveFolder.update(folder, params) do |operation, updated_folder|
+    SaveFolder.update(folder, params) do |operation, _|
       if operation.saved?
         flash.success = "Pasta atualizada com sucesso!"
         redirect to: Folders::Index
