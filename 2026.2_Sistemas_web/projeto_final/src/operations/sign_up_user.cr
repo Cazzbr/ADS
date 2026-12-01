@@ -8,7 +8,7 @@ class SignUpUser < User::SaveOperation
   attribute password_confirmation : String
 
   before_save do
-    validate_size_of name, min:2, max:80
+    validate_size_of name, min: 2, max: 80
     validate_uniqueness_of email
     Authentic.copy_and_encrypt(password, to: encrypted_password) if password.valid?
   end

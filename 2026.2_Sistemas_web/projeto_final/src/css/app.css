@@ -65,3 +65,6 @@ textarea {
   margin: 9px 0;
   padding: 6px 9px;
 }
+
+.folder-item { display: flex; justify-content: space-between; gap: 1rem; }
+.folder-actions { display: flex; gap: 0.5rem; }

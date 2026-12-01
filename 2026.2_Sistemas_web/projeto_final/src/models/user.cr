@@ -6,6 +6,7 @@ class User < BaseModel
     column name : String
     column email : String
     column encrypted_password : String
+    has_many folders : Folder, foreign_key: :owner_id
   end
 
   def emailable : Carbon::Address
