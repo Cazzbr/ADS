@@ -12,8 +12,7 @@ module FolderListing
       upload_operation: upload_operation
   end
 
-  private def redirect_to_folder(folder_id : Int64?)
-    # se tiver id → Show.with(id), senão → Index
+  private def folder_route(folder_id : Int64?)
     if id = folder_id
       Folders::Show.with(id)
     else
@@ -22,11 +21,8 @@ module FolderListing
   end
 
   private def find_folder(folder_id : Int64?) : Folder?
-    # nil → nil; id → busca com owned_by(current_user)
-    if id = folder_id
-    FolderQuery.new.owned_by(current_user).id(folder_id).first?
+    if folder_id
+      FolderQuery.new.owned_by(current_user).id(folder_id).first?
     end
   end
-
-
 end
