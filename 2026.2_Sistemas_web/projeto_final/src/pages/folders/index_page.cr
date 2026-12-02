@@ -3,9 +3,18 @@ class Folders::IndexPage < MainLayout
   needs files : StoredFileQuery
   needs operation : SaveFolder
   needs upload_operation : UploadStoredFile
+  needs current_folder : Folder?
 
   def content
-    h1 "Minhas pastas"
+    if folder = @current_folder
+      if parent_id = folder.parent_id
+        link "Voltar", to: Folders::Show.with(parent_id)
+      else
+        link "Voltar", to: Folders::Index
+      end
+    end
+
+    h1  @current_folder.try(&.name) || "Meus arquivos"
     render_folder_form(@operation)
     render_upload_form(@upload_operation)
     render_folders
@@ -30,7 +39,7 @@ class Folders::IndexPage < MainLayout
     ul do
       @folders.each do |folder|
         li class: "folder-item" do
-          span folder.name, class: "folder-name"
+          link folder.name, to: Folders::Show.with(folder.id), class: "folder-name"
           div class: "folder-actions" do
             link "Renomear", to: Folders::Edit.with(folder.id)
             link "Excluir", to: Folders::Delete.with(folder.id), data_confirm: "Excluir a pasta #{folder.name}?"

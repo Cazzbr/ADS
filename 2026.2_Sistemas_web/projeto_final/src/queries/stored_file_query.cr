@@ -11,12 +11,13 @@ class StoredFileQuery < StoredFile::BaseQuery
     folder_id.is_nil
   end
 
-  def root_of(user : User)
-    owned_by(user).at_root.name.asc_order
-  end
-
   # Quem pode VER e BAIXAR. Hoje é só o dono; no passo de compartilhamento, só este método muda.
   def visible_to(user : User)
     owned_by(user)
+  end
+
+  def children_of(user : User, folder : Folder?)
+    scoped = folder ? owned_by(user).folder_id(folder.id) : owned_by(user).at_root
+    scoped.name.asc_order
   end
 end

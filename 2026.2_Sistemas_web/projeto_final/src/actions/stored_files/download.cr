@@ -11,5 +11,4 @@ class StoredFiles::Download < BrowserAction
     encoded = URI.encode_path_segment(name)
     %(attachment; filename="#{ascii}"; filename*=UTF-8''#{encoded})
   end
-
 end

@@ -6,7 +6,7 @@ class AddNameToUsers::V20261128234453 < Avram::Migrator::Migration::V1
   end
 
   def rollback
-   alter table_for(User) do
+    alter table_for(User) do
       remove :name
     end
   end

@@ -7,7 +7,8 @@ class FolderQuery < Folder::BaseQuery
     parent_id.is_nil
   end
 
-  def root_of(user : User)
-    owned_by(user).at_root.name.asc_order
+  def children_of(user : User, folder : Folder?)
+    scoped = folder ? owned_by(user).parent_id(folder.id) : owned_by(user).at_root
+    scoped.name.asc_order
   end
 end
