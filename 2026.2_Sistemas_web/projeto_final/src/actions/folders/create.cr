@@ -2,13 +2,13 @@ class Folders::Create < BrowserAction
   include FolderListing
 
   post "/folders" do
-    SaveFolder.create(params, owner_id: current_user.id) do |operation, _|
+    CreateFolder.create(params, owner: current_user) do |operation, folder_created|
       if operation.saved?
         flash.success = "Pasta criada com sucesso!"
-        redirect to: Folders::Index
+        redirect to: redirect_to_folder(operation.parent_id.value)
       else
         flash.failure = "Não foi possível criar a pasta"
-        render_listing(nil, operation: operation)
+        render_listing(folder: find_folder(operation.parent_id.value), operation: operation)
       end
     end
   end

@@ -1,10 +1,17 @@
 class UploadStoredFile < StoredFile::SaveOperation
   needs owner : User
+  permit_columns folder_id
   file_attribute :upload
 
   before_save do
     owner_id.value = owner.id
     validate_required upload
+
+    if fid = folder_id.value
+      if FolderQuery.new.owned_by(owner).id(fid).first?.nil?
+        folder_id.add_error("pasta inválida")
+      end
+    end
 
     if file = upload.value
       size = file.tempfile.size

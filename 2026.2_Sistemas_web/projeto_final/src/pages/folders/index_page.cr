@@ -1,7 +1,7 @@
 class Folders::IndexPage < MainLayout
   needs folders : FolderQuery
   needs files : StoredFileQuery
-  needs operation : SaveFolder
+  needs operation : CreateFolder
   needs upload_operation : UploadStoredFile
   needs current_folder : Folder?
 
@@ -14,7 +14,7 @@ class Folders::IndexPage < MainLayout
       end
     end
 
-    h1  @current_folder.try(&.name) || "Meus arquivos"
+    h1 @current_folder.try(&.name) || "Meus arquivos"
     render_folder_form(@operation)
     render_upload_form(@upload_operation)
     render_folders
@@ -23,6 +23,7 @@ class Folders::IndexPage < MainLayout
 
   private def render_folder_form(op)
     form_for Folders::Create do
+      hidden_input(op.parent_id)
       mount Shared::Field, attribute: op.name, label_text: "Nova pasta", &.text_input
       submit "Criar pasta"
     end
@@ -30,6 +31,7 @@ class Folders::IndexPage < MainLayout
 
   private def render_upload_form(op)
     form_for StoredFiles::Create, multipart: true do
+      hidden_input(op.folder_id)
       mount Shared::Field, attribute: op.upload, label_text: "Enviar arquivo", &.file_input
       submit "Enviar"
     end
