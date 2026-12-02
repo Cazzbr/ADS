@@ -14,4 +14,9 @@ class StoredFileQuery < StoredFile::BaseQuery
   def root_of(user : User)
     owned_by(user).at_root.name.asc_order
   end
+
+  # Quem pode VER e BAIXAR. Hoje é só o dono; no passo de compartilhamento, só este método muda.
+  def visible_to(user : User)
+    owned_by(user)
+  end
 end

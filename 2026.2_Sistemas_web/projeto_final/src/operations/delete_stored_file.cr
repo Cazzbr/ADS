@@ -1,4 +1,6 @@
 class DeleteStoredFile < StoredFile::DeleteOperation
-  # Read more on deleting records
-  # https://luckyframework.org/guides/database/deleting-records
+  after_delete do |deleted|
+    File.delete?(deleted.disk_path)
+  end
+
 end

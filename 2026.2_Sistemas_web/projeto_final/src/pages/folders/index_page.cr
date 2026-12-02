@@ -44,8 +44,9 @@ class Folders::IndexPage < MainLayout
     ul do
       @files.each do |file|
         li do
-          span file.name
+          link file.name, to: StoredFiles::Download.with(file.id)
           text file.size_bytes.humanize_bytes
+          link "Excluir", to: StoredFiles::Delete.with(file.id), data_confirm: "Excluir o arquivo: #{file.name}?"
         end
       end
     end
