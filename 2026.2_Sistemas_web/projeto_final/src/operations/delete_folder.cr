@@ -3,12 +3,10 @@ class DeleteFolder < Folder::DeleteOperation
 
   before_delete do
     ids = folder_tree_ids(record.id)
-    # todas as pastas (a própria + descendentes)
-    @disk_paths = StoredFileQuery.new.folder_id.in(ids).map(&.disk_path) # arquivos cujo folder_id está em ids → disk_path
+    @disk_paths = StoredFileQuery.new.folder_id.in(ids).map(&.disk_path)
   end
 
   after_commit do |_|
-    # apagar cada caminho de @disk_paths (lembra do File.delete? do DeleteStoredFile?)
     @disk_paths.each do |stored_file_path|
       File.delete?(stored_file_path)
     end
