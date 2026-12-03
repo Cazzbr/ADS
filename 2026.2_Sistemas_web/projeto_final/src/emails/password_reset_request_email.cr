@@ -8,6 +8,6 @@ class PasswordResetRequestEmail < BaseEmail
 
   to @user
   from "myapp@support.com" # or set a default in src/emails/base_email.cr
-  subject "Reset your password"
+  subject "Redefina a sua senha"
   templates html, text
 end

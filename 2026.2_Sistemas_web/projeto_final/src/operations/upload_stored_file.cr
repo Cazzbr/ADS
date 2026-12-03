@@ -9,7 +9,7 @@ class UploadStoredFile < StoredFile::SaveOperation
 
     if fid = folder_id.value
       if FolderQuery.new.owned_by(owner).id(fid).first?.nil?
-        folder_id.add_error("pasta inválida")
+        folder_id.add_error("Pasta inválida")
       end
     end
 
@@ -31,14 +31,14 @@ class UploadStoredFile < StoredFile::SaveOperation
 
   private def validate_max_file_size(size : Int64)
     if size > Storage::MAX_FILE_SIZE
-      upload.add_error("excede o limite de #{Storage::MAX_FILE_SIZE.humanize_bytes} por arquivo")
+      upload.add_error("Excede o limite de #{Storage::MAX_FILE_SIZE.humanize_bytes} por arquivo")
     end
   end
 
   private def validate_quota(size : Int64)
     used = StoredFileQuery.used_bytes(owner)
     if used + size > Storage::MAX_ACCOUNT_SIZE
-      upload.add_error("excede o limite da sua conta. você tem #{(Storage::MAX_ACCOUNT_SIZE - used).humanize_bytes} disponíveis")
+      upload.add_error("Excede o limite da sua conta. você tem #{(Storage::MAX_ACCOUNT_SIZE - used).humanize_bytes} disponíveis")
     end
   end
 

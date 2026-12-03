@@ -8,7 +8,7 @@ class CreateFolder < Folder::SaveOperation
     owner_id.value = owner.id
     if pid = parent_id.value
       if FolderQuery.new.owned_by(owner).id(pid).first?.nil?
-        parent_id.add_error("pasta inválida")
+        parent_id.add_error("Pasta inválida")
       end
     end
   end

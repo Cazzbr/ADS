@@ -5,7 +5,7 @@ class PasswordResetRequests::Create < BrowserAction
     RequestPasswordReset.run(params) do |operation, user|
       if user
         PasswordResetRequestEmail.new(user).deliver
-        flash.success = "You should receive an email on how to reset your password shortly"
+        flash.success = "Você deve receber um e-mail com instruções para redefinir sua senha em breve"
         redirect SignIns::New
       else
         html NewPage, operation: operation

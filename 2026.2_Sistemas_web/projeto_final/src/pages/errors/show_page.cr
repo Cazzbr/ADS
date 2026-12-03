@@ -6,10 +6,10 @@ class Errors::ShowPage
 
   def render
     html_doctype
-    html lang: "en" do
+    html lang: "pt-BR" do
       head do
         utf8_charset
-        title "Something went wrong"
+        title "Algo de errado aconteceu"
         load_lato_font
         normalize_styles
         error_page_styles
@@ -22,7 +22,7 @@ class Errors::ShowPage
 
           ul class: "helpful-links" do
             li do
-              a "Try heading back to home", href: "/", class: "helpful-link"
+              a "Tente voltar para a página inicial", href: "/", class: "helpful-link"
             end
           end
         end

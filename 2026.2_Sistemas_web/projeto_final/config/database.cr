@@ -17,6 +17,7 @@ AppDatabase.configure do |settings|
 end
 
 Avram.configure do |settings|
+  settings.i18n_backend = PtBrI18n.new
   settings.database_to_migrate = AppDatabase
 
   # In production, allow lazy loading (N+1).
