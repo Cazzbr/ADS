@@ -11,9 +11,10 @@ class SignIns::NewPage < AuthLayout
       sign_in_fields(op)
       submit "Entrar", flow_id: "sign-in-button"
     end
-    link "Redefinir a senha", to: PasswordResetRequests::New
-    text " | "
-    link "Criar conta", to: SignUps::New
+    div class: "form-links" do
+      link "Redefinir a senha", to: PasswordResetRequests::New
+      link "Criar conta", to: SignUps::New
+    end
   end
 
   private def sign_in_fields(op)

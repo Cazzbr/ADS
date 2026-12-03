@@ -8,21 +8,23 @@ class Folders::IndexPage < MainLayout
   def content
     if folder = @current_folder
       if parent_id = folder.parent_id
-        link "Voltar", to: Folders::Show.with(parent_id)
+        link "Voltar", to: Folders::Show.with(parent_id), class: "back-link"
       else
-        link "Voltar", to: Folders::Index
+        link "Voltar", to: Folders::Index, class: "back-link"
       end
     end
 
     h1 @current_folder.try(&.name) || "Meus arquivos"
-    render_folder_form(@operation)
-    render_upload_form(@upload_operation)
+    div class: "toolbar" do
+      render_folder_form(@operation)
+      render_upload_form(@upload_operation)
+    end
     render_folders
     render_files
   end
 
   private def render_folder_form(op)
-    form_for Folders::Create do
+    form_for Folders::Create, class: "card" do
       hidden_input(op.parent_id)
       mount Shared::Field, attribute: op.name, label_text: "Nova pasta", &.text_input
       submit "Criar pasta"
@@ -30,7 +32,7 @@ class Folders::IndexPage < MainLayout
   end
 
   private def render_upload_form(op)
-    form_for StoredFiles::Create, multipart: true do
+    form_for StoredFiles::Create, multipart: true, class: "card" do
       hidden_input(op.folder_id)
       mount Shared::Field, attribute: op.upload, label_text: "Enviar arquivo", &.file_input
       submit "Enviar"
@@ -38,13 +40,13 @@ class Folders::IndexPage < MainLayout
   end
 
   private def render_folders
-    ul do
+    ul class: "item-list" do
       @folders.each do |folder|
-        li class: "folder-item" do
-          link folder.name, to: Folders::Show.with(folder.id), class: "folder-name"
-          div class: "folder-actions" do
+        li class: "item item-folder" do
+          link folder.name, to: Folders::Show.with(folder.id), class: "item-name"
+          div class: "item-actions" do
             link "Renomear", to: Folders::Edit.with(folder.id)
-            link "Excluir", to: Folders::Delete.with(folder.id), data_confirm: "Excluir a pasta #{folder.name}?"
+            link "Excluir", to: Folders::Delete.with(folder.id), class: "danger", data_confirm: "..."
           end
         end
       end
@@ -52,13 +54,15 @@ class Folders::IndexPage < MainLayout
   end
 
   private def render_files
-    ul do
+    ul class: "item-list" do
       @files.each do |file|
-        li do
-          link file.name, to: StoredFiles::Download.with(file.id)
-          text file.size_bytes.humanize_bytes
-          link "Compartilhar", to: StoredFiles::Shares::Index.with(file.id)
-          link "Excluir", to: StoredFiles::Delete.with(file.id), data_confirm: "Excluir o arquivo: #{file.name}?"
+        li class: "item item-file" do
+          link file.name, to: StoredFiles::Download.with(file.id), class: "item-name"
+          span file.size_bytes.humanize_bytes, class: "item-meta"
+          div class: "item-actions" do
+            link "Compartilhar", to: StoredFiles::Shares::Index.with(file.id)
+            link "Excluir", to: StoredFiles::Delete.with(file.id), class: "danger", data_confirm: "..."
+          end
         end
       end
     end

@@ -8,14 +8,14 @@ class SharedWithMe::IndexPage < MainLayout
 
   private def render_shares
     if @files.none?
-      span "Nenhum arquivo compartilhado com você"
+      para "Nenhum arquivo compartilhado com você", class: "empty"
     else
-      ul do
+      ul class: "item-list" do
         @files.each do |file|
-          li do
-            link file.name, to: StoredFiles::Download.with(file.id)
-            span file.size_bytes.humanize_bytes
-            span file.owner.name
+          li class: "item item-file" do
+            link file.name, to: StoredFiles::Download.with(file.id), class: "item-name"
+            span file.size_bytes.humanize_bytes, class: "item-meta"
+            span "de #{file.owner.name}", class: "item-meta"
           end
         end
       end

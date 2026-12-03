@@ -3,8 +3,8 @@ class Shared::TopBar < BaseComponent
 
   def render
     header class: "top-bar" do
-      link "Baú", to: Home::Index
-      nav do
+      link "Baú", to: Home::Index, class: "brand"
+      nav class: "top-nav" do
         if user = current_user
           render_signed_in_user(user)
         else
@@ -18,8 +18,7 @@ class Shared::TopBar < BaseComponent
   private def render_signed_in_user(user : User)
     link "Meus arquivos", to: Folders::Index
     link "Compartilhados comigo", to: SharedWithMe::Index
-    link user.name, to: Me::Show
-    span " - "
+    link user.name, to: Me::Show, class: "user-link"
     link "Sair", to: SignIns::Delete, flow_id: "sign-out-button"
   end
 end

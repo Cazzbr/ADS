@@ -31,8 +31,10 @@ abstract class MainLayout
 
       body do
         mount Shared::TopBar, current_user: current_user
-        mount Shared::FlashMessages, context.flash
-        content
+        main class: "container" do
+          mount Shared::FlashMessages, context.flash
+          content
+        end
       end
     end
   end

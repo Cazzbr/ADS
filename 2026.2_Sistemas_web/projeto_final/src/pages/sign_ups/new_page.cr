@@ -11,7 +11,9 @@ class SignUps::NewPage < AuthLayout
       sign_up_fields(op)
       submit "Criar conta", flow_id: "sign-up-button"
     end
-    link "Já tem conta?", to: SignIns::New
+    div class: "form-links" do
+      link "Já tem conta?", to: SignIns::New
+    end
   end
 
   private def sign_up_fields(op)

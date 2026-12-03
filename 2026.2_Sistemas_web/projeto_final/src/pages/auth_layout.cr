@@ -20,8 +20,10 @@ abstract class AuthLayout
 
       body do
         mount Shared::TopBar, current_user: nil
-        mount Shared::FlashMessages, context.flash
-        content
+        main class: "container container-narrow" do
+          mount Shared::FlashMessages, context.flash
+          content
+        end
       end
     end
   end
