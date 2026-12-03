@@ -11,9 +11,13 @@ class StoredFileQuery < StoredFile::BaseQuery
     folder_id.is_nil
   end
 
-  def visible_to(user : User)
+  def shared_with(user : User)
     shared_ids = ShareQuery.new.is_shared_with(user).map(&.stored_file_id)
-    owned_by(user).or(&.id.in(shared_ids))
+    id.in(shared_ids)
+  end
+
+  def visible_to(user : User)
+    owned_by(user).or(&.shared_with(user))
   end
 
   def children_of(user : User, folder : Folder?)

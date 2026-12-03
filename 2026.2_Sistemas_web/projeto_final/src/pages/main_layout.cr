@@ -20,7 +20,7 @@ abstract class MainLayout
   #
   # This will force pages to define their own 'page_title' method.
   def page_title
-    "Welcome"
+    "Olá"
   end
 
   def render
@@ -38,8 +38,10 @@ abstract class MainLayout
   end
 
   private def render_signed_in_user
+    link "Meus arquivos", to: Folders::Index
+    link "Compartilhados comigo", to: SharedWithMe::Index
     text current_user.name
     text " - "
-    link "Sign out", to: SignIns::Delete, flow_id: "sign-out-button"
+    link "Sair", to: SignIns::Delete, flow_id: "sign-out-button"
   end
 end
