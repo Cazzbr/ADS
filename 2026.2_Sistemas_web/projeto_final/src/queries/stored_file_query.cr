@@ -11,9 +11,9 @@ class StoredFileQuery < StoredFile::BaseQuery
     folder_id.is_nil
   end
 
-  # Quem pode VER e BAIXAR. Hoje é só o dono; no passo de compartilhamento, só este método muda.
   def visible_to(user : User)
-    owned_by(user)
+    shared_ids = ShareQuery.new.is_shared_with(user).map(&.stored_file_id)
+    owned_by(user).or(&.id.in(shared_ids))
   end
 
   def children_of(user : User, folder : Folder?)

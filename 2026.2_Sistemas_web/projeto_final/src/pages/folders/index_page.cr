@@ -57,6 +57,7 @@ class Folders::IndexPage < MainLayout
         li do
           link file.name, to: StoredFiles::Download.with(file.id)
           text file.size_bytes.humanize_bytes
+          link "Compartilhar", to: StoredFiles::Shares::Index.with(file.id)
           link "Excluir", to: StoredFiles::Delete.with(file.id), data_confirm: "Excluir o arquivo: #{file.name}?"
         end
       end
