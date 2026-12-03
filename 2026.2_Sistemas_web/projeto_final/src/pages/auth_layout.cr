@@ -9,7 +9,7 @@ abstract class AuthLayout
   # Add a `page_title` method to pages to override it. You can also remove
   # This method so every page is required to have its own page title.
   def page_title
-    "Welcome"
+    "Baú"
   end
 
   def render
@@ -19,6 +19,7 @@ abstract class AuthLayout
       mount Shared::LayoutHead, page_title: page_title
 
       body do
+        mount Shared::TopBar, current_user: nil
         mount Shared::FlashMessages, context.flash
         content
       end
